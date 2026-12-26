@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>こども電卓｜子供のためのお買い物電卓アプリ（Android・無料）</title>
+<meta name="description" content="もってるお金とねだんを入れると、あといくら使えるかがわかる子供用の電卓アプリ。おこづかいでのお買い物や、足し算・引き算の練習に。無料・広告なし、声で読み上げ。幼児から小学1・2年生向けです。">
+<link rel="canonical" href="https://momichie-studio.github.io/kodomo-dentaku/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="こども電卓｜子供のためのお買い物電卓アプリ">
+<meta property="og:description" content="500円で、いくつ買える？ あといくら使えるかが、すぐわかる。無料・広告なし。">
+<meta property="og:image" content="https://momichie-studio.github.io/kodomo-dentaku/img/og.png">
+<meta property="og:url" content="https://momichie-studio.github.io/kodomo-dentaku/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"こども電卓 - おかいもの・けいさん","operatingSystem":"Android","applicationCategory":"EducationalApplication","inLanguage":"ja","url":"https://momichie-studio.github.io/kodomo-dentaku/","installUrl":"https://play.google.com/store/apps/details?id=com.kodomodentaku.app","image":"https://momichie-studio.github.io/kodomo-dentaku/img/icon.png","author":{"@type":"Organization","name":"アプリ処 もみちぃ"},"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}
+</script>
+<style>
+@font-face { font-family: Maru; src: url(img/maru.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #2a1f05; background: #fff; font: 17px/1.85 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+h1, h2, h3, .btn, .name { font-family: Maru, "Hiragino Maru Gothic ProN", sans-serif; font-weight: 800; line-height: 1.35; }
+h1, h2, h3, p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: #1b4fae; }
+.band { padding: 56px 20px; }
+.in { max-width: 1040px; margin: 0 auto; }
+.top { background: #ffd95a; padding: 20px 20px 0; overflow: hidden; }
+.name { display: flex; align-items: center; font-size: 19px; }
+.name img { width: 44px; border-radius: 23%; margin-right: 12px; }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; }
+.hero .txt { flex: 1 1 0; min-width: 0; padding: 48px 32px 56px 0; }
+.hero h1 { font-size: 50px; }
+.hero h1 small { display: block; font-size: 21px; margin-bottom: 14px; }
+.hero p { margin: 18px 0 26px; max-width: 30em; }
+.phone { border: 8px solid #2a1f05; border-radius: 40px; overflow: hidden; background: #fff; }
+.hero .phone { flex: none; width: 330px; height: 500px; margin-top: 28px; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.btn { display: inline-block; background: #26219a; color: #fff; text-decoration: none; font-size: 20px; padding: 15px 30px; border-radius: 99px; }
+.btn:hover { background: #3832c0; }
+.btn:focus-visible { outline: 4px solid #d3301d; outline-offset: 3px; }
+.note { font-size: 14px; margin-top: 12px !important; }
+h2 { font-size: 33px; margin-bottom: 26px; }
+h3 { font-size: 21px; margin-bottom: 6px; }
+.steps { display: flex; margin: 0 -14px; padding: 0; list-style: none; }
+.steps li { flex: 1 1 0; min-width: 0; padding: 0 14px; }
+.steps img { border-radius: 18px; border: 2px solid #efdfaa; margin-bottom: 16px; width: 100%; }
+.blue { background: #dff1fd; }
+.play { display: flex; align-items: flex-start; }
+.play > div { flex: 1 1 0; min-width: 0; }
+.play > div:first-child { padding-right: 44px; }
+.play p + p, .play p + h3 { margin-top: 18px; }
+.sum { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; font-size: 18px; }
+.sum td { padding: 13px 20px; border-bottom: 1px solid #cfe4f3; }
+.sum td + td { text-align: right; font-weight: 700; white-space: nowrap; }
+.sum tr:last-child td { border: 0; background: #26219a; color: #fff; font-weight: 700; font-size: 21px; }
+.modes { display: flex; margin: 0 -22px; }
+.modes > div { flex: 1 1 0; min-width: 0; padding: 0 22px; }
+.modes img { border-radius: 18px; border: 2px solid #efdfaa; margin-bottom: 18px; width: 100%; }
+dl { margin: 0; }
+dt { font-weight: 700; font-size: 18px; margin-top: 22px; }
+dt:first-child { margin-top: 0; }
+dd { margin: 4px 0 0; }
+.end { background: #ffd95a; text-align: center; }
+.end p { margin-bottom: 24px; }
+footer { padding: 28px 20px 40px; font-size: 14px; }
+@media (max-width: 760px) {
+  .band { padding: 42px 18px; }
+  .hero, .steps, .play, .modes { display: block; }
+  .steps, .modes { margin: 0; }
+  .steps li, .modes > div { padding: 0; }
+  .hero .txt { padding: 28px 0 8px; }
+  .hero h1 { font-size: 36px; }
+  .hero h1 small { font-size: 17px; }
+  .hero .phone { width: 280px; height: 330px; margin: 22px auto 0; }
+  h2 { font-size: 26px; }
+  .steps li + li, .modes > div + div { margin-top: 34px; }
+  .play > div:first-child { padding: 0 0 26px; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="name"><img src="img/icon.png" alt="" width="44" height="44">こども電卓</div>
+  <div class="hero">
+    <div class="txt">
+      <h1><small>子供のためのお買い物電卓アプリ</small>500円で、<br>いくつ買える？</h1>
+      <p>もってるお金とねだんを入れると、「あといくら使えるか」がすぐわかる電卓です。はじめてのおこづかいや、親子のお買い物に。</p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.kodomodentaku.app">Google Playで見る</a>
+      <p class="note">Android用／無料／広告なし</p>
+    </div>
+    <div class="phone"><img src="img/app-shop.png" width="780" height="1580" alt="こども電卓のお買い物画面。500円もっていて、120円と98円のものをかごに入れ、のこりは282円"></div>
+  </div>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>使い方は、3つだけ</h2>
+  <ol class="steps">
+    <li><img src="img/step1.png" width="780" height="560" alt="もってるお金に500円と入れたところ"><h3>もってるお金を入れる</h3><p>おさいふの中のお金を入れます。</p></li>
+    <li><img src="img/step2.png" width="780" height="560" alt="ねだんに120円と入れたところ"><h3>ねだんを入れる</h3><p>ほしいもののねだんを入れて、「かごに いれる」。</p></li>
+    <li><img src="img/step3.png" width="780" height="560" alt="のこりが282円と出ているところ"><h3>のこりを見る</h3><p>合計と、あといくら使えるかが出ます。</p></li>
+  </ol>
+</div></section>
+
+<section class="band blue"><div class="in">
+  <h2>親子でお買い物の練習をするなら</h2>
+  <div class="play">
+    <div>
+      <h3>1. さきに金額を決める</h3>
+      <p>「きょうは500円まで」と決めて、お金をわたします。</p>
+      <h3 style="margin-top:18px">2. お店で、入れる前に聞いてみる</h3>
+      <p>「これを買ったら、あといくら？」と聞いてから、電卓でたしかめます。考えてから見ると、引き算の練習になります。</p>
+      <h3 style="margin-top:18px">3. のこりで、もう1つえらぶ</h3>
+      <p>のこりのお金で買えるものをさがします。足りないときは「だす」でかごから出して、えらび直せます。</p>
+    </div>
+    <div>
+      <table class="sum">
+        <tr><td>もってるお金</td><td>500円</td></tr>
+        <tr><td>チョコレート</td><td>−120円</td></tr>
+        <tr><td>クッキー</td><td>−98円</td></tr>
+        <tr><td>あと使えるお金</td><td>282円</td></tr>
+      </table>
+      <p class="note">税抜きのねだんのときは、税率（8％・10％）を選べます。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>計算の練習にも使えます</h2>
+  <div class="modes">
+    <div><img src="img/small.png" width="780" height="500" alt="8たす5は13。13個の赤い丸が並んでいる"><h3>幼児むけ</h3><p>50までの数を●で見せるので、1つずつ数えてたしかめられます。数字には読みがなつき。</p></div>
+    <div><img src="img/grade.png" width="780" height="500" alt="112たす122は234。100が2つ、10が3つ、丸が4つ並んでいる"><h3>小学1・2年生むけ</h3><p>999までの数を「100」「10」のまとまりで見せます。設定で、かけ算とわり算も使えます。</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:#fff6d6"><div class="in">
+  <h2>よくある質問</h2>
+  <dl>
+    <dt>お金はかかりますか？</dt><dd>無料です。アプリの中でお金がかかることもありません。</dd>
+    <dt>広告は出ますか？</dt><dd>出ません。子供がまちがえて広告を押す心配がありません。</dd>
+    <dt>インターネットは必要ですか？</dt><dd>ダウンロードしたあとは、つながっていなくても使えます。入力した数字などを外に送ることもありません。</dd>
+    <dt>何歳から使えますか？</dt><dd>数字に興味を持ちはじめた幼児から、小学1・2年生くらいまでを考えて作っています。</dd>
+    <dt>声を消せますか？</dt><dd>消せます。右上の「大人用」を長押しすると、設定が開きます。画面の色も15種類から選べます。</dd>
+    <dt>iPhoneで使えますか？</dt><dd>いまはAndroidだけです。</dd>
+  </dl>
+</div></section>
+
+<section class="band end"><div class="in">
+  <h2>つぎのお買い物で、使ってみてください</h2>
+  <p>Google Playで「こども電卓 おかいもの」と検索しても見つかります。</p>
+  <a class="btn" href="https://play.google.com/store/apps/details?id=com.kodomodentaku.app">Google Playで見る</a>
+</div></section>
+
+<footer><div class="in">
+  <a href="../">アプリ処 もみちぃ</a>　<a href="privacy-policy.html">プライバシーポリシー</a>　momichie.studio@gmail.com<br>
+  Google Play は Google LLC の商標です。
+</div></footer>
+</body>
+</html>
